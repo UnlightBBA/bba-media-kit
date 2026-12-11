@@ -59,7 +59,7 @@ h1 span{color:var(--blue2)}
 .city{border:0;background:none;color:var(--mut);font:600 12.5px/1 "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 11px;border-radius:9px;cursor:pointer;min-height:38px}
 .city:hover{color:var(--ink)}
 .city[aria-pressed=true]{color:#fff;background:var(--blue)}
-@media (max-width:640px){.btn .lb{display:none}.top .btn.full{display:none}.btn.w1{padding:0 14px}.hd{padding-top:18px}.band{padding-bottom:18px}.rib{height:230px;top:-10px;right:-90px;opacity:.5}.cities{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cities::-webkit-scrollbar{display:none}.city{flex:none}.city{padding:9px 8px;font-size:12px;letter-spacing:.04em}}
+@media (max-width:640px){.btn .lb{display:none}.top .btn.full{display:none}.btn.w1{padding:0 14px}.hd{padding-top:18px}.band{padding-bottom:18px}.rib{height:230px;top:-10px;right:-90px;opacity:.5}.cities{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:2px;padding:3px}.city{padding:9px 0;min-height:34px;font-size:10.5px;letter-spacing:0;text-align:center}}
 </style>
 <header class="band">
   <img class="rib" src="ribbon.webp" alt="" aria-hidden="true">
@@ -118,9 +118,8 @@ td .num{font-size:16px}
 .h3{margin:26px 0 2px;font-weight:600;font-size:14.5px}.h3 span{font-weight:400;color:var(--mut)}
 @media (max-width:900px){
   .desk{grid-template-columns:minmax(0,1fr)}
-  .side{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px;border-radius:14px}
-  .side::-webkit-scrollbar{display:none}
-  .cat{flex:none;width:auto;padding:10px 14px;white-space:nowrap}.cat small,.cat::before{display:none}
+  .side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px;border-radius:14px}
+  .cat{padding:10px 10px 10px 18px;font-size:14px}.cat small{font-size:12px}
   .sheet{min-height:0}}
 @media(max-width:600px){table{font-size:14px}td{padding:11px 6px}th{padding-inline:6px}td .num{font-size:15.5px}.hide-s{display:none}}
 </style>
@@ -351,7 +350,6 @@ function pick(i){sel=i;const r=DISP[i];
 function show(id,push){if(!CATS.includes(id))id='display';cur=id;
   $$('.cat').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===id));
   $$('.pane').forEach(p=>p.hidden=p.id!=='p-'+id);
-  const b=$('#c-'+id),s=$('#side');if(b&&innerWidth<=900)s.scrollTo({left:b.offsetLeft-s.clientWidth/2+b.offsetWidth/2});
   if(push){try{history.replaceState(null,'','#'+id)}catch(e){}}}
 
 $('#cities').addEventListener('click',e=>{const b=e.target.closest('.city');if(!b)return;M=b.dataset.m;T=L[M];try{localStorage.setItem('bba-ck-lang',M)}catch(err){}setURL();render()});
