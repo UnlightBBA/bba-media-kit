@@ -59,7 +59,8 @@ h1 span{color:var(--blue2)}
 .city{border:0;background:none;color:var(--mut);font:600 12.5px/1 "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 11px;border-radius:9px;cursor:pointer;min-height:38px}
 .city:hover{color:var(--ink)}
 .city[aria-pressed=true]{color:#fff;background:var(--blue)}
-@media (max-width:640px){.btn .lb{display:none}.top .btn.full{display:none}.btn.w1{padding:0 14px}.hd{padding-top:18px}.band{padding-bottom:18px}.rib{height:230px;top:-10px;right:-90px;opacity:.5}.cities{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:2px;padding:3px}.city{padding:9px 0;min-height:34px;font-size:10.5px;letter-spacing:0;text-align:center}}
+@media (max-width:640px){.btn .lb{display:none}.top .btn.full{display:none}.btn.w1{padding:0 14px}.hd{padding-top:18px}.band{padding-bottom:18px}.rib{height:230px;top:-10px;right:-90px;opacity:.5}.cities{display:flex;flex-wrap:nowrap;justify-content:space-between;width:100%;gap:0;padding:3px}.city{flex:none;padding:9px 6px;min-height:34px;font-size:10.5px;letter-spacing:0}}
+@media (max-width:359px){.city{padding:9px 4px;font-size:9.5px}}
 </style>
 <header class="band">
   <img class="rib" src="ribbon.webp" alt="" aria-hidden="true">
